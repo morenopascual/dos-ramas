@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dos ramas, un mismo árbol · Tu aportación</title>
+<style>
+:root{--ink:#1f2a37;--grey:#5f6b7a;--line:#d9d4c8;--bg:#faf8f3;--card:#fff;--green:#2e6b3f;--amber:#b06a10;--red:#a23b2a;--accent:#1f2a37}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg)}
+main{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;line-height:1.2;margin:.2em 0 .1em}
+.sub{color:var(--grey);margin:0 0 1.2em}
+label,legend{display:block;font-weight:bold;margin:1.2em 0 .3em}
+.hint{font-weight:normal;color:var(--grey);font-size:.9rem}
+input[type=text],input[type=search],textarea,select{width:100%;font:inherit;padding:.65em .7em;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+textarea{min-height:9em;resize:vertical}
+fieldset{border:0;padding:0;margin:0}
+.people{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:6px;background:#fff;padding:6px 10px}
+.people h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--grey);margin:.9em 0 .2em}
+.people label{display:flex;gap:.6em;align-items:flex-start;font-weight:normal;margin:0;padding:.45em 0;border-bottom:1px solid #f0ece2;cursor:pointer}
+.people input{margin-top:.35em;width:1.1em;height:1.1em}
+.people small{display:block;color:var(--grey)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0 0}
+.chip{background:#e9efe8;border:1px solid #c7d6c8;border-radius:99px;padding:.15em .7em;font-size:.85rem}
+button{font:inherit;cursor:pointer;border-radius:6px;padding:.75em 1.2em;border:1px solid var(--accent)}
+.primary{background:var(--accent);color:#fff;width:100%;margin-top:1.4em;font-weight:bold}
+.primary[disabled]{opacity:.5;cursor:wait}
+.ghost{background:transparent;color:var(--accent)}
+.files{margin:.4em 0 0;padding:0;list-style:none;font-size:.9rem}
+.files li{display:flex;justify-content:space-between;gap:.5em;padding:.25em 0;border-bottom:1px dotted var(--line)}
+.msg{margin:1em 0;padding:.8em 1em;border-radius:6px;display:none}
+.msg.ok{display:block;background:#e9f3ec;border:1px solid #b8d6c0}
+.msg.err{display:block;background:#fbeceb;border:1px solid #e3b8b3}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+:focus-visible{outline:3px solid #7aa6d6;outline-offset:2px}
+.priv{font-size:.85rem;color:var(--grey);margin-top:1.4em}
+</style>
+</head>
+<body>
+<main>
+  <h1>Dos ramas, un mismo árbol</h1>
+  <p class="sub">¿Tienes una foto, un documento, una corrección o un recuerdo? Cuéntalo aquí. Llega solo a Jesús.</p>
+
+  <form id="f" novalidate>
+    <label for="nombre">Tu nombre <span class="hint">(para saber a quién preguntar)</span></label>
+    <input id="nombre" type="text" autocomplete="name" maxlength="120" required>
+
+    <label for="contacto">Teléfono o correo <span class="hint">(opcional)</span></label>
+    <input id="contacto" type="text" autocomplete="email" maxlength="200">
+
+    <fieldset>
+      <legend>¿De quién hablas? <span class="hint">(marca una o varias)</span></legend>
+      <input id="buscar" type="search" placeholder="Buscar por nombre…" aria-label="Buscar persona">
+      <div id="people" class="people" role="group" aria-label="Personas del libro" style="margin-top:.5em"></div>
+      <div id="chips" class="chips" aria-live="polite"></div>
+    </fieldset>
+
+    <label for="otra">Otra persona, o toda la familia <span class="hint">(si no está en la lista)</span></label>
+    <input id="otra" type="text" maxlength="200">
+
+    <label for="tipo">¿Qué aportas?</label>
+    <select id="tipo">
+      <option value="correccion">Una corrección</option>
+      <option value="dato">Un dato nuevo</option>
+      <option value="foto">Una foto</option>
+      <option value="documento">Un documento</option>
+      <option value="recuerdo">Un recuerdo o una anécdota</option>
+      <option value="otro">Otra cosa</option>
+    </select>
+
+    <label for="texto">Cuéntalo con tus palabras <span class="hint">(si hay fecha y lugar, mejor)</span></label>
+    <textarea id="texto" maxlength="8000"></textarea>
+
+    <label for="archivos">Adjuntar archivos <span class="hint">(foto, PDF, Word… hasta <span id="maxf"></span> archivos de <span id="maxmb"></span> MB)</span></label>
+    <input id="archivos" type="file" multiple accept="image/*,.pdf,.doc,.docx,.txt">
+    <ul id="lista" class="files"></ul>
+
+    <div class="hp" aria-hidden="true"><label>No rellenar <input id="web" type="text" tabindex="-1" autocomplete="off"></label></div>
+
+    <button class="primary" id="enviar" type="submit">Enviar</button>
+    <div id="msg" class="msg" role="status"></div>
+    <p><button type="button" class="ghost" id="mail" hidden>Mejor te lo mando por correo</button></p>
+  </form>
+
+  <p class="priv">Lo que mandes se guarda en una carpeta privada y solo lo lee Jesús. Se usará para completar el libro familiar. Si mandas datos de personas vivas, que sea con su permiso.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+(function(){
+  const C=window.CONFIG||{}; const $=id=>document.getElementById(id);
+  const MAXMB=C.MAX_FILE_MB||10, MAXF=C.MAX_FILES||6;
+  $('maxf').textContent=MAXF; $('maxmb').textContent=MAXMB;
+  const sel=new Map(); let files=[]; let groups=[];
+  const sb=(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY&&window.supabase)?window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY):null;
+  if(C.EMAIL_FALLBACK) $('mail').hidden=false;
+
+  function show(kind,text){const m=$('msg'); m.className='msg '+kind; m.textContent=text; m.scrollIntoView({block:'nearest'})}
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+
+  function renderPeople(q){
+    const box=$('people'); box.textContent='';
+    const nq=norm(q||'');
+    groups.forEach(g=>{
+      const ps=g.personas.filter(p=>!nq||norm(p.nombre+' '+p.detalle).includes(nq)||sel.has(p.id));
+      if(!ps.length) return;
+      const h=document.createElement('h3'); h.textContent=g.grupo.replace(/^Capítulo [IVX]+ · /,''); box.appendChild(h);
+      ps.forEach(p=>{
+        const l=document.createElement('label'); const i=document.createElement('input'); i.type='checkbox'; i.checked=sel.has(p.id);
+        i.addEventListener('change',()=>{ i.checked?sel.set(p.id,p.nombre):sel.delete(p.id); renderChips(); });
+        const t=document.createElement('span'); t.textContent=p.nombre; const s=document.createElement('small'); s.textContent=p.detalle; t.appendChild(s);
+        l.append(i,t); box.appendChild(l);
+      });
+    });
+    if(!box.children.length) box.textContent='Nadie con ese nombre. Usa el campo «Otra persona».';
+  }
+  function renderChips(){const c=$('chips'); c.textContent=''; sel.forEach(n=>{const s=document.createElement('span'); s.className='chip'; s.textContent=n; c.appendChild(s)})}
+
+  fetch('people.json').then(r=>r.json()).then(j=>{groups=j; renderPeople('')}).catch(()=>{$('people').textContent='No se pudo cargar la lista. Escribe el nombre en «Otra persona».'});
+  $('buscar').addEventListener('input',e=>renderPeople(e.target.value));
+
+  function renderFiles(){
+    const ul=$('lista'); ul.textContent='';
+    files.forEach((f,k)=>{
+      const li=document.createElement('li'); const n=document.createElement('span'); n.textContent=f.name+' ('+(f.size/1048576).toFixed(1)+' MB)';
+      const b=document.createElement('button'); b.type='button'; b.className='ghost'; b.textContent='Quitar'; b.style.padding='.1em .6em';
+      b.addEventListener('click',()=>{files.splice(k,1); renderFiles()}); li.append(n,b); ul.appendChild(li);
+    });
+  }
+  $('archivos').addEventListener('change',e=>{
+    const add=[...e.target.files]; e.target.value='';
+    for(const f of add){
+      if(f.size>MAXMB*1048576){show('err','«'+f.name+'» pesa más de '+MAXMB+' MB. Reduce la foto o envíala por correo.'); continue}
+      if(files.length>=MAXF){show('err','Máximo '+MAXF+' archivos por envío. Haz otro envío para el resto.'); break}
+      files.push(f);
+    }
+    renderFiles();
+  });
+
+  function safe(n){return n.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9._-]+/g,'_').slice(-80)||'archivo'}
+
+  $('mail').addEventListener('click',()=>{
+    const body='Nombre: '+$('nombre').value+'\nPersonas: '+[...sel.values()].join(', ')+(($('otra').value)?' · '+$('otra').value:'')+'\nTipo: '+$('tipo').selectedOptions[0].text+'\n\n'+$('texto').value+'\n\n(Si tienes archivos, adjúntalos a este correo.)';
+    location.href='mailto:'+C.EMAIL_FALLBACK+'?subject='+encodeURIComponent('Dos ramas, un mismo árbol: aportación')+'&body='+encodeURIComponent(body);
+  });
+
+  $('f').addEventListener('submit',async e=>{
+    e.preventDefault();
+    if($('web').value) return; // anti-spam
+    const nombre=$('nombre').value.trim(), texto=$('texto').value.trim(), otra=$('otra').value.trim();
+    if(!nombre){show('err','Escribe tu nombre.'); $('nombre').focus(); return}
+    if(!sel.size&&!otra){show('err','Marca de quién hablas, o escríbelo en «Otra persona».'); return}
+    if(!texto&&!files.length){show('err','Escribe algo o adjunta un archivo.'); return}
+    if(!sb){show('err','La página aún no está conectada. Avisa a Jesús o usa el botón de correo.'); return}
+    const btn=$('enviar'); btn.disabled=true; btn.textContent='Enviando…'; show('','');
+    $('msg').className='msg';
+    try{
+      const id=crypto.randomUUID(); const paths=[];
+      for(const f of files){
+        const p=id+'/'+safe(f.name);
+        const {error}=await sb.storage.from('aportaciones').upload(p,f,{contentType:f.type||'application/octet-stream',upsert:false});
+        if(error) throw error; paths.push(p);
+      }
+      const {error}=await sb.from('aportaciones').insert({id,nombre,contacto:$('contacto').value.trim()||null,personas:[...sel.values()],otra_persona:otra||null,tipo:$('tipo').value,texto:texto||null,archivos:paths});
+      if(error) throw error;
+      show('ok','Recibido. Gracias, '+nombre.split(' ')[0]+'. Jesús lo verá.');
+      $('f').reset(); sel.clear(); files=[]; renderFiles(); renderChips(); renderPeople('');
+    }catch(err){
+      console.error(err); show('err','No se pudo enviar. Revisa la conexión y prueba otra vez. Si falla, usa el botón de correo.');
+    }finally{btn.disabled=false; btn.textContent='Enviar'}
+  });
+})();
+</script>
+</body>
+</html>

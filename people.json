@@ -1,0 +1,237 @@
+[
+ {
+  "grupo": "Capítulo I · Los Moreno",
+  "personas": [
+   {
+    "id": "blas-toribio-moreno-fernandez",
+    "nombre": "Blas Toribio Moreno Fernández",
+    "detalle": "hacia 1810 – después de 1860 · Trastatarabuelo"
+   },
+   {
+    "id": "blas-moreno-moreno",
+    "nombre": "Blas Moreno Moreno",
+    "detalle": "1834 – 1902 (la familia lo cuenta) · Tatarabuelo"
+   },
+   {
+    "id": "vicenta-saenz-del-molino",
+    "nombre": "Vicenta Sáenz del Molino",
+    "detalle": "1841 – después de 1866 (?) · Tatarabuela"
+   },
+   {
+    "id": "gabriel-moreno-saenz",
+    "nombre": "Gabriel Moreno Sáenz",
+    "detalle": "1866 – 1920 (la familia lo cuenta) · Bisabuelo"
+   },
+   {
+    "id": "gregorio-moreno-saenz",
+    "nombre": "Gregorio Moreno Sáenz",
+    "detalle": "hacia 1860 – 9 de noviembre de 1942 · Hermano del bisabuelo"
+   }
+  ]
+ },
+ {
+  "grupo": "Capítulo II · Los Silva",
+  "personas": [
+   {
+    "id": "diego-de-silva-y-barbara-de-la-hera",
+    "nombre": "Diego de Silva y Bárbara de la Hera",
+    "detalle": "siglo XVIII · Cuadriabuelos"
+   },
+   {
+    "id": "jose-domingo-valle-caviedes-y-maria-reyes-valle-caviedes-y-la-torre",
+    "nombre": "José Domingo Valle Caviedes y María Reyes Valle Caviedes y la Torre",
+    "detalle": "siglo XVIII · Cuadriabuelos"
+   },
+   {
+    "id": "hipolito-silva-de-la-hera",
+    "nombre": "Hipólito Silva de la Hera",
+    "detalle": "Espartinas, 1784 – fecha por confirmar · Trastatarabuelo"
+   },
+   {
+    "id": "ismael-silva-valle-y-dolores-molina-velazquez",
+    "nombre": "Ismael Silva Valle y Dolores Molina Velázquez",
+    "detalle": "Ismael: 1825 (o 1841) – 1893 · Dolores: hacia 1835 – ? · Tatarabuelos"
+   },
+   {
+    "id": "natividad-y-amparo-silva-molina",
+    "nombre": "Natividad y Amparo Silva Molina",
+    "detalle": "Natividad: 1867 – 1953 · Amparo: hacia 1869 – 1945 · Bisabuelas"
+   }
+  ]
+ },
+ {
+  "grupo": "Capítulo III · Los Halcón",
+  "personas": [
+   {
+    "id": "fernando-halcon-de-cala-y-ana-vidal-de-la-pena",
+    "nombre": "Fernando Halcón de Cala y Ana Vidal de la Peña",
+    "detalle": "siglo XVIII · Pentabuelos"
+   },
+   {
+    "id": "bartolome-halcon-de-cala-y-ana-teresa-villegas-vardales-y-bazan",
+    "nombre": "Bartolomé Halcón de Cala y Ana Teresa Villegas Vardales y Bazán",
+    "detalle": "siglo XVIII · Cuadriabuelos"
+   },
+   {
+    "id": "martin-halcon-y-villegas",
+    "nombre": "Martín Halcón y Villegas",
+    "detalle": "Lebrija, hacia 1773 – 1829 (?) · Trastatarabuelo"
+   },
+   {
+    "id": "jose-maria-halcon-y-mendoza",
+    "nombre": "José María Halcón y Mendoza",
+    "detalle": "Lebrija, 1799 – Sevilla, 1872 · Hermano del tatarabuelo"
+   },
+   {
+    "id": "fernando-halcon-y-mendoza",
+    "nombre": " Fernando Halcón y Mendoza",
+    "detalle": "siglo XIX · Hermano del tatarabuelo · VII marqués de San Gil"
+   },
+   {
+    "id": "ignacio-halcon-mendoza",
+    "nombre": "Ignacio Halcón Mendoza",
+    "detalle": "Sevilla, 18 de febrero de 1821 – Sevilla, julio de 1914 · Tatarabuelo"
+   },
+   {
+    "id": "jose-ignacio-halcon-vinent",
+    "nombre": "José Ignacio Halcón Vinent",
+    "detalle": "Cabra (Córdoba) – Toledo, 11 de agosto de 1933 (la familia lo cuenta) · Bisabuelo"
+   },
+   {
+    "id": "antonio-halcon-vinent",
+    "nombre": "Antonio Halcón Vinent",
+    "detalle": "Sevilla, 28 de febrero de 1865 – Sevilla, 8 de octubre de 1963 · Hermano del bisabuelo · I conde de Halcón"
+   }
+  ]
+ },
+ {
+  "grupo": "Capítulo IV · Los Vinent",
+  "personas": [
+   {
+    "id": "joseph-josep-vinent-gay-y-micaela-ferrer",
+    "nombre": "Joseph (Josep) Vinent Gayà y Micaela Ferrer",
+    "detalle": "Joseph: hacia 1750 – después de 1800 · Pentabuelos"
+   },
+   {
+    "id": "antonio-vinent-ferrer-y-ana-maria-gola-palacios",
+    "nombre": "Antonio Vinent Ferrer y Ana María Gola Palacios",
+    "detalle": "Antonio: hacia 1780 – 9 de noviembre de 1864 · Cuadriabuelos"
+   },
+   {
+    "id": "antonio-vinent-y-gola",
+    "nombre": "Antonio Vinent y Gola",
+    "detalle": "Santiago de Cuba, 1819 – Sevilla, 17 de febrero de 1872 · Trastatarabuelo"
+   },
+   {
+    "id": "elisa-vinent-valiente",
+    "nombre": "Elisa Vinent Valiente",
+    "detalle": "La Habana (según la familia), hacia 1842-1845 – entre 1869 y 1871 · Tatarabuela"
+   }
+  ]
+ },
+ {
+  "grupo": "Capítulo V · Los Valiente y los Correoso",
+  "personas": [
+   {
+    "id": "pedro-valiente-cisneros",
+    "nombre": "Pedro Valiente Cisneros",
+    "detalle": "Cáceres, 1698 – después de 1750 (?) · Hexabuelo"
+   },
+   {
+    "id": "pedro-valiente-y-delgado-y-rosa-correoso-catalan-y-fernandez-del-castillo",
+    "nombre": "Pedro Valiente y Delgado y Rosa Correoso Catalán y Fernández del Castillo",
+    "detalle": "Pedro: Santiago de Cuba, 1736 – 1797 · Pentabuelos"
+   },
+   {
+    "id": "francisco-de-paula-valiente-y-maria-belen-correoso-catalan",
+    "nombre": "Francisco de Paula Valiente y María Belén Correoso Catalán",
+    "detalle": "Francisco: hacia 1790 – ¿después de 1850? · Cuadriabuelos"
+   },
+   {
+    "id": "ana-maria-valiente-y-correoso-catalan",
+    "nombre": "Ana María Valiente y Correoso Catalán",
+    "detalle": "hacia 1823 – 18 de abril de 1872 · Trastatarabuela"
+   }
+  ]
+ },
+ {
+  "grupo": "Capítulo VI · Los Mendoza",
+  "personas": [
+   {
+    "id": "luis-de-mendoza-moscoso-silva-y-tinoco-y-antonia-lobo-bazan",
+    "nombre": "Luis de Mendoza Moscoso Silva y Tinoco y Antonia Lobo Bazán",
+    "detalle": "siglo XVIII · Hexabuelos"
+   },
+   {
+    "id": "antonio-de-mendoza-moscoso-silva-y-lobo-y-antonia-quintano-de-silva-y-vera",
+    "nombre": "Antonio de Mendoza Moscoso Silva y Lobo y Antonia Quintano de Silva y Vera",
+    "detalle": "Antonio: 1723 – 1784 · Pentabuelos"
+   },
+   {
+    "id": "luis-jose-antonio-de-mendoza-quintano-y-silva",
+    "nombre": "Luis José Antonio de Mendoza Quintano y Silva",
+    "detalle": "siglo XVIII · Cuadriabuelo"
+   },
+   {
+    "id": "maria-antonia-de-mendoza-y-gonzalez-torres-de-navarra",
+    "nombre": "María Antonia de Mendoza y González Torres de Navarra",
+    "detalle": "Jerez, 9 de octubre de 1777 – Lebrija, 29 de julio de 1842 · Trastatarabuela"
+   }
+  ]
+ },
+ {
+  "grupo": "Capítulo VII · Los González de Aguilar y los Torres de Navarra",
+  "personas": [
+   {
+    "id": "manuel-gonzalez-de-aguilar",
+    "nombre": "Manuel González de Aguilar",
+    "detalle": "Ayamonte, 1613 – Sevilla, 1696 · Octabuelo"
+   },
+   {
+    "id": "francisco-melchor-gonzalez-de-aguilar-y-rojas-y-maria-josefa-torres-de-navarra-y-monsalve",
+    "nombre": "Francisco Melchor González de Aguilar y Rojas y María Josefa Torres de Navarra y Monsalve",
+    "detalle": "Francisco Melchor: Sevilla, 22 de mayo de 1655 (o 1665) – 1718 · Heptabuelos"
+   },
+   {
+    "id": "luis-gonzalez-de-aguilar-y-josefa-de-nava-grimon-y-aguilar",
+    "nombre": "Luis González de Aguilar y Josefa de Nava Grimón y Aguilar",
+    "detalle": "Luis: Sevilla, 22 de abril de 1690 – 1779 o 1781 · Hexabuelos"
+   },
+   {
+    "id": "ignacio-jose-antonio-guido-gonzalez-torres-de-navarra-y-nava",
+    "nombre": "Ignacio José Antonio Guido González Torres de Navarra y Nava",
+    "detalle": "siglo XVIII · Pentabuelo"
+   },
+   {
+    "id": "maria-fernanda-gonzalez-de-aguilar-torres-de-navarra-y-montoya",
+    "nombre": "María Fernanda González de Aguilar Torres de Navarra y Montoya",
+    "detalle": "1753 – Madrid, 1837 · Cuadriabuela"
+   }
+  ]
+ },
+ {
+  "grupo": "Capítulo VIII · Los cuatro primos",
+  "personas": [
+   {
+    "id": "gabriel-moreno-silva",
+    "nombre": "Gabriel Moreno Silva",
+    "detalle": "Casado con Elisa Halcón Silva"
+   },
+   {
+    "id": "elisa-halcon-silva",
+    "nombre": "Elisa Halcón Silva",
+    "detalle": "Casada con Gabriel Moreno Silva"
+   },
+   {
+    "id": "ignacio-halcon-silva",
+    "nombre": "Ignacio Halcón Silva",
+    "detalle": "Casado con Teresa Moreno Silva"
+   },
+   {
+    "id": "teresa-moreno-silva",
+    "nombre": "Teresa Moreno Silva",
+    "detalle": "Casada con Ignacio Halcón Silva"
+   }
+  ]
+ }
+]

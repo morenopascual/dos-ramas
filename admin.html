@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aportaciones · administración</title>
+<style>
+body{font:16px/1.45 Georgia,serif;margin:0;background:#faf8f3;color:#1f2a37}
+main{max-width:860px;margin:0 auto;padding:16px}
+input,button{font:inherit;padding:.5em .7em;border:1px solid #1f2a37;border-radius:6px}
+button{cursor:pointer;background:#1f2a37;color:#fff}
+.card{background:#fff;border:1px solid #d9d4c8;border-radius:8px;padding:12px 14px;margin:12px 0}
+.card.rev{opacity:.6}
+.meta{color:#5f6b7a;font-size:.9rem}
+.who{font-weight:bold}
+a{color:#1f4f8f}
+pre{white-space:pre-wrap;font:inherit;margin:.5em 0}
+</style></head><body><main>
+<h1>Aportaciones recibidas</h1>
+<div id="login">
+  <p>Entra con el correo y la contraseña que creaste en Supabase (Authentication &gt; Users).</p>
+  <p><input id="em" type="text" placeholder="Correo" autocomplete="username"> <input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"> <button id="go">Entrar</button></p>
+  <p id="err" role="alert"></p>
+</div>
+<div id="app" hidden>
+  <p><button id="csv">Descargar tabla (CSV)</button> <button id="out" style="background:#fff;color:#1f2a37">Salir</button> <label><input type="checkbox" id="solo"> Ocultar revisadas</label></p>
+  <div id="list"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+(function(){
+  const C=window.CONFIG, $=id=>document.getElementById(id);
+  const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY); let rows=[];
+  async function load(){
+    const {data,error}=await sb.from('aportaciones').select('*').order('creado',{ascending:false});
+    if(error){$('err').textContent='No se pudo leer: '+error.message; return}
+    rows=data; render();
+  }
+  async function render(){
+    const l=$('list'); l.textContent='';
+    const hide=$('solo').checked;
+    for(const r of rows){
+      if(hide&&r.revisado) continue;
+      const c=document.createElement('div'); c.className='card'+(r.revisado?' rev':'');
+      const w=document.createElement('div'); w.className='who'; w.textContent=r.nombre+(r.contacto?' · '+r.contacto:''); c.appendChild(w);
+      const m=document.createElement('div'); m.className='meta'; m.textContent=new Date(r.creado).toLocaleString('es-ES')+' · '+(r.tipo||'')+' · Sobre: '+[...(r.personas||[]),r.otra_persona].filter(Boolean).join(', '); c.appendChild(m);
+      if(r.texto){const p=document.createElement('pre'); p.textContent=r.texto; c.appendChild(p)}
+      for(const f of (r.archivos||[])){
+        const {data}=await sb.storage.from('aportaciones').createSignedUrl(f,3600);
+        const a=document.createElement('a'); a.textContent=f.split('/').pop(); a.href=data?data.signedUrl:'#'; a.target='_blank'; a.rel='noopener'; c.appendChild(a); c.appendChild(document.createTextNode('  '));
+      }
+      const b=document.createElement('button'); b.textContent=r.revisado?'Marcar como pendiente':'Marcar como revisada'; b.style.marginTop='8px'; b.style.display='block';
+      b.onclick=async()=>{await sb.from('aportaciones').update({revisado:!r.revisado}).eq('id',r.id); r.revisado=!r.revisado; render()};
+      c.appendChild(b); l.appendChild(c);
+    }
+    if(!l.children.length) l.textContent='Nada por ahora.';
+  }
+  $('go').onclick=async()=>{
+    const {error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
+    if(error){$('err').textContent='No se pudo entrar: '+error.message; return}
+    $('login').hidden=true; $('app').hidden=false; load();
+  };
+  $('out').onclick=async()=>{await sb.auth.signOut(); location.reload()};
+  $('solo').onchange=render;
+  $('csv').onclick=()=>{
+    const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const head=['creado','nombre','contacto','personas','otra_persona','tipo','texto','archivos','revisado'];
+    const t=[head.join(',')].concat(rows.map(r=>head.map(h=>q(Array.isArray(r[h])?r[h].join(' | '):r[h])).join(','))).join('\n');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+t],{type:'text/csv'})); a.download='aportaciones.csv'; a.click();
+  };
+  sb.auth.getSession().then(({data})=>{ if(data.session){$('login').hidden=true; $('app').hidden=false; load()} });
+})();
+</script></main></body></html>
